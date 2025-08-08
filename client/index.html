@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NewsMania - Real-Time News</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="d-flex">
+    <!-- Sidebar -->
+    <div class="sidebar p-3 text-white">
+      <h4><i class="bi bi-newspaper"></i> NewsMania</h4>
+      <hr />
+      <ul class="nav flex-column">
+        <li class="nav-item"><a class="nav-link text-white active" href="#" onclick="loadAllNews()"><i class="bi bi-house"></i> Home</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="#" onclick="filterNews('Politics')"><i class="bi bi-building"></i> Politics</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="#" onclick="filterNews('Sports')"><i class="bi bi-trophy"></i> Sports</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="#" onclick="filterNews('Education')"><i class="bi bi-book"></i> Education</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="#" onclick="filterNews('Tech')"><i class="bi bi-laptop"></i> Tech</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="#" onclick="filterNews('World')"><i class="bi bi-globe"></i> World</a></li>
+      </ul>
+      <hr />
+      <div class="mt-auto">
+        <div class="form-check form-switch">
+          <input class="form-check-input" type="checkbox" id="autoRefresh" checked>
+          <label class="form-check-label" for="autoRefresh">Auto Refresh</label>
+        </div>
+        <button class="btn btn-sm btn-outline-light w-100 mt-2" onclick="openSpeechControls()">
+          <i class="bi bi-volume-up"></i> Speech Settings
+        </button>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="container-fluid p-4">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="bi bi-lightning-charge"></i> Today's Top Headlines</h2>
+        <div>
+          <button class="btn btn-info me-2" onclick="loadAllNews()">
+            <i class="bi bi-arrow-clockwise"></i> Refresh
+          </button>
+          <div class="btn-group">
+            <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+              <i class="bi bi-filter"></i> Sources
+            </button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#" onclick="filterBySource('all')">All Sources</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="#" onclick="filterBySource('toi')">Times of India</a></li>
+              <li><a class="dropdown-item" href="#" onclick="filterBySource('ht')">Hindustan Times</a></li>
+              <li><a class="dropdown-item" href="#" onclick="filterBySource('express')">Indian Express</a></li>
+              <li><a class="dropdown-item" href="#" onclick="filterBySource('hindu')">The Hindu</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4" id="news-cards">
+        <!-- News cards will be inserted here by JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Speech Controls Button -->
+  <button id="stopSpeechBtn" class="btn btn-danger btn-speech" onclick="stopSpeech()" style="display: none;">
+    <i class="bi bi-stop-fill"></i>
+  </button>
+
+  <!-- Speech Controls Modal -->
+  <div class="modal fade" id="speechControlsModal" tabindex="-1">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title"><i class="bi bi-volume-up"></i> Speech Controls</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label">Speed: <span id="rateValue">1.0</span></label>
+            <input type="range" class="form-range" min="0.5" max="2" step="0.1" value="1" id="speechRate">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Pitch: <span id="pitchValue">1.0</span></label>
+            <input type="range" class="form-range" min="0.5" max="2" step="0.1" value="1" id="speechPitch">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Voice:</label>
+            <select class="form-select" id="voiceSelect"></select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>   
